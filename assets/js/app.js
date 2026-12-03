@@ -33,6 +33,7 @@
       el.innerHTML = list.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('');
     });
     $$('.lang-switch [data-lang]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === lang())); });
+    viewLabel();
     $$('time[data-date]').forEach(function (el) {
       var p = el.getAttribute('data-date').split('-');
       el.textContent = new Date(+p[0], +p[1] - 1, +p[2]).toLocaleDateString(locale(), { day: 'numeric', month: 'long', year: 'numeric' });
@@ -390,10 +391,49 @@
     if (window.MPCharts) window.MPCharts.renderAll(t(), lang(), state);
   }
 
+  /* ----------------------------- view toggle ------------------------------ */
+  // Phones: switch to the desktop layout (wider viewport) and back.
+  // Larger screens: open a 390 px "app" preview of the current page in a frame,
+  // so the real mobile breakpoints and charts are used.
+  function isPhone() { return Math.min(screen.width, screen.height) < 768; }
+  function viewLabel() {
+    var b = $('.view-toggle'); if (!b) return;
+    var ui = t().ui, forced = root.getAttribute('data-view') === 'desktop';
+    var mode = isPhone() ? (forced ? 'back' : 'desktop') : 'app';
+    b.setAttribute('data-mode', mode);
+    b.setAttribute('aria-pressed', String(forced || !!$('.view-preview')));
+    var label = mode === 'back' ? ui.viewBack : mode === 'desktop' ? ui.viewDesktop : ui.viewApp;
+    b.setAttribute('aria-label', label); b.setAttribute('title', label);
+  }
+  function closePreview() {
+    var o = $('.view-preview'); if (!o) return;
+    o.remove(); document.body.classList.remove('preview-open'); viewLabel();
+    var b = $('.view-toggle'); if (b) b.focus();
+  }
+  function openPreview() {
+    var ui = t().ui, o = document.createElement('div');
+    o.className = 'view-preview'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true'); o.setAttribute('aria-label', ui.viewTitle);
+    o.innerHTML = '<div class="view-device"><div class="view-bar"><span>' + esc(ui.viewTitle) + '</span>' +
+      '<button type="button" class="view-close" aria-label="' + esc(ui.close) + '">×</button></div>' +
+      '<iframe title="' + esc(ui.viewTitle) + '" src="' + esc(location.pathname + location.hash) + '"></iframe></div>';
+    document.body.appendChild(o); document.body.classList.add('preview-open');
+    $('.view-close', o).focus(); viewLabel();
+  }
+  function toggleView() {
+    if (isPhone()) {
+      var forced = root.getAttribute('data-view') === 'desktop';
+      try { if (forced) localStorage.removeItem('mp-view'); else localStorage.setItem('mp-view', 'desktop'); } catch (e) { /* private mode */ }
+      location.replace(location.pathname + location.search + location.hash);
+    } else if ($('.view-preview')) closePreview(); else openPreview();
+  }
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closePreview(); });
+
   /* ------------------------------- events -------------------------------- */
   document.addEventListener('click', function (e) {
     var b = e.target.closest('[data-lang]');
     if (b && b.tagName === 'BUTTON') { setLang(b.getAttribute('data-lang')); return; }
+    if (e.target.closest('.view-toggle')) { toggleView(); return; }
+    if (e.target.closest('.view-close') || e.target.classList.contains('view-preview')) { closePreview(); return; }
     if (e.target.closest('.theme-toggle')) { setTheme(root.getAttribute('data-theme') === 'light' ? 'dark' : 'light'); return; }
     if (e.target.closest('.js-download-cv')) { downloadCv(); return; }
     var nt = e.target.closest('.nav-toggle');

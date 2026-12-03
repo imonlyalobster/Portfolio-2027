@@ -89,7 +89,7 @@
   /* ------------------------------- English ------------------------------- */
   var en = {
     ui: {
-      skip: 'Skip to content', menu: 'Menu', theme: 'Toggle light/dark theme', downloadCv: 'Download CV',
+      viewApp: 'Preview the app (mobile) version', viewDesktop: 'Show the desktop version', viewBack: 'Back to the app version', viewTitle: 'App preview · 390 px', close: 'Close', skip: 'Skip to content', menu: 'Menu', theme: 'Toggle light/dark theme', downloadCv: 'Download CV',
       viewTable: 'View data table', filter: 'Filter', present: 'Present', months: 'months', years: 'yrs', all: 'All'
     },
     nav: { home: 'Home', experience: 'Experience', projects: 'Projects', blog: 'Insights' },
@@ -256,7 +256,7 @@
   /* ------------------------------- Italiano ------------------------------ */
   var it = {
     ui: {
-      skip: 'Vai al contenuto', menu: 'Menu', theme: 'Cambia tema chiaro/scuro', downloadCv: 'Scarica CV',
+      viewApp: 'Anteprima versione app (mobile)', viewDesktop: 'Mostra la versione desktop', viewBack: 'Torna alla versione app', viewTitle: 'Anteprima app · 390 px', close: 'Chiudi', skip: 'Vai al contenuto', menu: 'Menu', theme: 'Cambia tema chiaro/scuro', downloadCv: 'Scarica CV',
       viewTable: 'Mostra tabella dati', filter: 'Filtro', present: 'Oggi', months: 'mesi', years: 'anni', all: 'Tutti'
     },
     nav: { home: 'Home', experience: 'Esperienza', projects: 'Progetti', blog: 'Insights' },
@@ -424,7 +424,7 @@
   /* ------------------------------- Español ------------------------------- */
   var es = {
     ui: {
-      skip: 'Ir al contenido', menu: 'Menú', theme: 'Cambiar tema claro/oscuro', downloadCv: 'Descargar CV',
+      viewApp: 'Vista previa de la versión app (móvil)', viewDesktop: 'Mostrar la versión de escritorio', viewBack: 'Volver a la versión app', viewTitle: 'Vista previa app · 390 px', close: 'Cerrar', skip: 'Ir al contenido', menu: 'Menú', theme: 'Cambiar tema claro/oscuro', downloadCv: 'Descargar CV',
       viewTable: 'Ver tabla de datos', filter: 'Filtro', present: 'Actualidad', months: 'meses', years: 'años', all: 'Todos'
     },
     nav: { home: 'Inicio', experience: 'Experiencia', projects: 'Proyectos', blog: 'Insights' },
