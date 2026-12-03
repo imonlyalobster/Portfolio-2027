@@ -76,6 +76,28 @@
   }
   /* Localized literal values such as "EUR 1.1B+". */
   function lv(s) { var v = t().vals || {}; return v[s] || s; }
+  /* A bullet is a string or a [label, text] pair. */
+  function bulletHtml(b) {
+    return Array.isArray(b) ? '<li><strong class="bullet-label">' + esc(b[0]) + '</strong> ' + esc(b[1]) + '</li>' : '<li>' + esc(b) + '</li>';
+  }
+  function tagsHtml(tags) {
+    return tags && tags.length ? '<ul class="job-tags">' + tags.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '';
+  }
+  function fmtDuration(sec) {
+    var h = Math.floor(sec / 3600), m = Math.floor(sec % 3600 / 60), s2 = sec % 60;
+    var mm = (h ? String(m).padStart(2, '0') : String(m)) + ':' + String(s2).padStart(2, '0');
+    return h ? h + ':' + mm : mm;
+  }
+  function monthLabel(i) {
+    var s2 = new Date(2000, i, 1).toLocaleDateString(locale(), { month: 'short' }).replace('.', '');
+    return s2.charAt(0).toUpperCase() + s2.slice(1);
+  }
+  /* Months of the Strava year to show (current year: up to this month). */
+  function stravaMonths(sd) {
+    var now = new Date();
+    var n = sd.year === now.getFullYear() ? now.getMonth() + 1 : 12;
+    return sd.monthly_km.slice(0, n).map(function (v, i) { return { label: monthLabel(i), km: v }; });
+  }
   var counterObserver = null;
   function startCounters(scope) {
     var els = $$('[data-count]', scope);
@@ -117,8 +139,8 @@
         var job = tr.jobs[j.id];
         return '<li class="timeline-item reveal"><div class="timeline-dot" aria-hidden="true"></div><div class="card">' +
           '<p class="eyebrow">' + esc(fmtMonth(j.start)) + ' – ' + esc(fmtMonth(j.end)) + ' · ' + esc(j.org) + ' · ' + esc(j.city) + '</p>' +
-          '<h3>' + esc(job.role) + '</h3><ul class="bullets">' +
-          job.bullets.map(function (b) { return '<li>' + esc(b) + '</li>'; }).join('') + '</ul></div></li>';
+          '<h3>' + esc(job.role) + '</h3>' + tagsHtml(job.tags) + '<ul class="bullets">' +
+          job.bullets.map(bulletHtml).join('') + '</ul></div></li>';
       }).join('');
     }
     var mt = $('#months-total');
@@ -182,6 +204,45 @@
     }
   }
 
+  /* ------------------------ side projects & sport ------------------------ */
+  function renderSide() {
+    var el = $('#side-list');
+    if (!el) return;
+    el.innerHTML = t().side.items.map(function (it) {
+      return '<article class="card side reveal"><p class="eyebrow">' + esc(it.when) + '</p><h3>' + esc(it.title) + '</h3>' +
+        '<p class="muted">' + esc(it.text) + '</p>' + tagsHtml(it.tags) +
+        (it.link ? '<a class="read-more" href="' + esc(it.link) + '" target="_blank" rel="noopener">GitHub →</a>' : '') + '</article>';
+    }).join('');
+  }
+  var SPORT_ORDER = ['run', 'trail', 'swim', 'bike', 'other'];
+  function renderSport() {
+    var sd = state.strava, tr = t();
+    if (!sd || !$('#sport-kpis')) return;
+    var sp = tr.sport, y = sd.year;
+    var k = [
+      ['km', formatNum(sd.ytd.km, 0)], ['runs', formatNum(sd.ytd.runs, 0)],
+      ['hours', formatNum(sd.ytd.hours, 0)], ['elev', formatNum(sd.ytd.elev, 0)]
+    ];
+    $('#sport-kpis').innerHTML = k.map(function (x) {
+      return '<div class="card kpi"><p class="kpi-label">' + esc(sp.kpis[x[0]].replace('{year}', y)) + '</p><p class="kpi-value">' + esc(x[1]) + '</p></div>';
+    }).join('');
+    $('#sport-prs').innerHTML = ['5k', '10k', 'half', 'marathon'].filter(function (id) { return sd.prs && sd.prs[id]; }).map(function (id) {
+      return '<div class="pr"><span class="kpi-label">' + esc(sp.prs[id]) + '</span><strong>' + esc(fmtDuration(sd.prs[id])) + '</strong></div>';
+    }).join('');
+    $('#monthly-title').textContent = sp.monthlyTitle.replace('{year}', y);
+    $('#mix-title').textContent = sp.mixTitle.replace('{year}', y);
+    var p = sd.updated.split('-');
+    $('#sport-updated').textContent = sp.updated.replace('{date}', new Date(+p[0], +p[1] - 1, +p[2]).toLocaleDateString(locale(), { day: 'numeric', month: 'long', year: 'numeric' }));
+    if (sd.profile) $('#strava-link').href = sd.profile;
+  }
+  function loadStrava() {
+    if (!$('#sport-kpis') || state.strava) return;
+    fetch((window.SITE.baseurl || '') + '/assets/data/strava.json', { cache: 'no-cache' })
+      .then(function (r) { return r.json(); })
+      .then(function (d) { state.strava = d; renderSport(); renderTables(); if (window.MPCharts) window.MPCharts.renderAll(t(), lang(), state); })
+      .catch(function () { var s2 = $('#sport'); if (s2) s2.hidden = true; });
+  }
+
   /* ----------------------------- data tables ----------------------------- */
   function renderTables() {
     var tr = t();
@@ -198,12 +259,21 @@
       deals: function () {
         return [['', 'EUR M']].concat(D.deals.map(function (d) { return [d.label, d.value]; }));
       },
+      monthly: function () {
+        return [['', 'km']].concat(state.strava ? stravaMonths(state.strava).map(function (m) { return [m.label, m.km]; }) : []);
+      },
+      mix: function () {
+        var sd = state.strava;
+        return [['', tr.sport.hours]].concat(sd ? SPORT_ORDER.map(function (id) { return [tr.sport.sports[id], sd.hours_by_sport[id] || 0]; }) : []);
+      },
       impact: function () {
         return [['', '', tr.chart.change]].concat(D.impact.map(function (r) { return [tr.impact[r.id], tr.orgShort[r.org], (r.change > 0 ? '+' : '') + r.change + '%']; }));
       }
     };
     $$('details[data-table]').forEach(function (d) {
-      var rows = defs[d.getAttribute('data-table')]();
+      var def = defs[d.getAttribute('data-table')];
+      if (!def) return;
+      var rows = def();
       var old = $('.table-wrap', d); if (old) old.remove();
       var html = '<div class="table-wrap"><table><thead><tr>' + rows[0].map(function (h) { return '<th scope="col">' + esc(h) + '</th>'; }).join('') + '</tr></thead><tbody>' +
         rows.slice(1).map(function (r) { return '<tr>' + r.map(function (c, i) { return i === 0 ? '<th scope="row">' + esc(c) + '</th>' : '<td>' + esc(c) + '</td>'; }).join('') + '</tr>'; }).join('') +
@@ -236,8 +306,8 @@
     }).join('') + '</div></section>';
     h += '<section><h2>' + esc(rep.experience) + '</h2>' + D.jobs.map(function (j) {
       var job = tr.jobs[j.id];
-      return '<div class="r-job"><p class="r-meta">' + esc(fmtMonth(j.start) + ' – ' + fmtMonth(j.end) + ' · ' + j.org + ' · ' + j.city) + '</p><h3>' + esc(job.role) + '</h3><ul>' +
-        job.bullets.map(function (b) { return '<li>' + esc(b) + '</li>'; }).join('') + '</ul></div>';
+      return '<div class="r-job"><p class="r-meta">' + esc(fmtMonth(j.start) + ' – ' + fmtMonth(j.end) + ' · ' + j.org + ' · ' + j.city) + '</p><h3>' + esc(job.role) + '</h3>' + (job.tags ? '<p class="r-meta">' + esc(job.tags.join(' · ')) + '</p>' : '') + '<ul>' +
+        job.bullets.map(bulletHtml).join('') + '</ul></div>';
     }).join('') + '</section>';
     h += '<section class="r-break"><h2>' + esc(rep.cases) + '</h2>' + D.cases.map(function (cc) {
       var cs = tr.cases[cc.id];
@@ -245,6 +315,9 @@
         '<p class="r-metrics">' + cc.metrics.map(function (m) { return esc(cs.metrics[m[0]]) + ': <strong>' + esc(lv(m[1])) + '</strong>'; }).join(' · ') + '</p>' +
         '<p><b>' + esc(tr.proj.context) + ':</b> ' + esc(cs.context) + '</p><p><b>' + esc(tr.proj.action) + ':</b> ' + esc(cs.action) + '</p><p><b>' + esc(tr.proj.result) + ':</b> ' + esc(cs.result) + '</p></div>';
     }).join('') + '</section>';
+    h += '<section><h2>' + esc(tr.side.title) + '</h2><ul class="r-list">' + tr.side.items.map(function (it) {
+      return '<li><b>' + esc(it.title) + '</b> (' + esc(it.when) + ') — ' + esc(it.text) + '</li>';
+    }).join('') + '</ul></section>';
     h += '<section><h2>' + esc(rep.competencies) + '</h2><div class="r-bars">' + D.competencies.map(function (cp) {
       return '<div class="r-bar"><span>' + esc(tr.competencies[cp.id].name) + '</span><span class="r-track"><span style="width:' + cp.today + '%"></span></span><b>' + cp.today + '</b></div>';
     }).join('') + '</div></section>';
@@ -288,10 +361,13 @@
     renderHome();
     renderExperience();
     renderProjects();
+    renderSide();
+    renderSport();
     renderTables();
     filterPosts();
     reveal();
     if (window.MPCharts) window.MPCharts.renderAll(t(), lang(), state);
+    loadStrava();
   }
 
   function setLang(l) {
@@ -332,6 +408,6 @@
   document.addEventListener('change', function (e) { if (e.target.id === 'show-all-langs') filterPosts(); });
   window.addEventListener('beforeprint', buildReport);
 
-  window.MPApp = { t: t, lang: lang, state: state };
+  window.MPApp = { t: t, lang: lang, state: state, stravaMonths: function (sd) { return stravaMonths(sd); }, SPORT_ORDER: SPORT_ORDER };
   renderAll();
 })();

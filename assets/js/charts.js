@@ -7,9 +7,9 @@
   'use strict';
 
   var PALETTE = {
-    light: { start: '#257de0', today: '#008a17', cat: ['#257de0', '#f47230', '#00b894'],
+    light: { start: '#257de0', today: '#008a17', cat: ['#257de0', '#f47230', '#00b894', '#f2a600', '#ee7fac'],
       text: '#191919', muted: '#5f6661', grid: 'rgba(25,25,25,0.10)', surface: '#ffffff' },
-    dark: { start: '#338ced', today: '#0aac23', cat: ['#338ced', '#e76624', '#00a888'],
+    dark: { start: '#338ced', today: '#0aac23', cat: ['#338ced', '#e76624', '#00a888', '#d28e05', '#e24d8b'],
       text: '#efefef', muted: '#a3aba6', grid: 'rgba(239,239,239,0.12)', surface: '#121614' }
   };
   var ORG_SLOT = { zurich: 0, kpmg: 1, ca: 2 };
@@ -92,6 +92,35 @@
 
   /* ------------------------------ builders ------------------------------ */
   var builders = {
+    'chart-monthly': function (t, lang, state) {
+      var sd = state.strava; if (!sd) return null;
+      var p = pal(), rows = window.MPApp.stravaMonths(sd);
+      var o = baseOptions(p);
+      o.plugins.legend.display = false;
+      o.plugins.tooltip.callbacks = { label: function (c) { return ' ' + fmt(Math.round(c.raw), lang) + ' km'; } };
+      o.scales = {
+        x: { grid: { display: false }, ticks: { color: p.text, autoSkip: false, maxRotation: 0, font: { size: small() ? 9 : 12 } }, border: { color: p.grid } },
+        y: { beginAtZero: true, grid: { color: p.grid }, ticks: { color: p.muted, callback: function (v) { return v + ' km'; } }, border: { display: false } }
+      };
+      return { type: 'bar', options: o, data: { labels: rows.map(function (r) { return r.label; }),
+        datasets: [{ label: 'km', data: rows.map(function (r) { return r.km; }), backgroundColor: p.today, borderRadius: 4, borderSkipped: 'start', barPercentage: 0.8 }] } };
+    },
+
+    'chart-mix': function (t, lang, state) {
+      var sd = state.strava; if (!sd) return null;
+      var p = pal(), order = window.MPApp.SPORT_ORDER;
+      var vals = order.map(function (id) { return sd.hours_by_sport[id] || 0; });
+      var total = vals.reduce(function (a, b) { return a + b; }, 0);
+      var o = baseOptions(p);
+      o.cutout = '62%';
+      o.plugins.legend.position = 'bottom';
+      o.plugins.centerText = { value: fmt(Math.round(total), lang) + ' h', label: String(sd.year), color: p.text, muted: p.muted };
+      o.plugins.tooltip.callbacks = { label: function (c) { return ' ' + c.label + ': ' + fmt(c.raw, lang) + ' h (' + Math.round(c.raw / total * 100) + '%)'; } };
+      return { type: 'doughnut', options: o, plugins: [centerText], data: {
+        labels: order.map(function (id) { return t.sport.sports[id]; }),
+        datasets: [{ data: vals, backgroundColor: p.cat.slice(0, 5), borderColor: p.surface, borderWidth: 2, hoverOffset: 8 }] } };
+    },
+
     'chart-radar': function (t, lang, state) {
       var p = pal(), D = window.SITE_DATA;
       var labels = D.competencies.map(function (c) { return lbl(t.competencies[c.id].name, 11); });
@@ -249,6 +278,7 @@
     if (!el || !window.Chart) return;
     if (instances[id]) { instances[id].destroy(); }
     var cfg = builders[id](t, lang, state);
+    if (!cfg) { delete instances[id]; return; }
     instances[id] = new window.Chart(el, cfg);
   }
 

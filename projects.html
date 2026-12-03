@@ -2,6 +2,7 @@
 layout: default
 page_id: projects
 title: "Projects"
+charts: true
 permalink: /projects/
 ---
 <section class="wrap page-hero reveal">
@@ -46,4 +47,37 @@ permalink: /projects/
     <h2 id="more-title" data-i18n="proj.moreTitle">Other engagements</h2>
   </div>
   <div class="more-grid" id="more-projects"></div>
+</section>
+
+<section class="wrap section" aria-labelledby="side-title" id="side-projects">
+  <div class="section-head">
+    <p class="section-num">04</p>
+    <h2 id="side-title" data-i18n="side.title">Side projects</h2>
+    <p class="section-sub muted" data-i18n="side.sub">Hackathons, programmes and things I build outside the day job.</p>
+  </div>
+  <div class="side-grid" id="side-list"></div>
+</section>
+
+<section class="wrap section" aria-labelledby="sport-title" id="sport">
+  <div class="section-head">
+    <p class="section-num">05</p>
+    <h2 id="sport-title" data-i18n="sport.title">Beyond work: endurance</h2>
+    <p class="section-sub muted" data-i18n="sport.lead"></p>
+  </div>
+  <div class="kpi-grid" id="sport-kpis"></div>
+  <h3 class="block-title sport-prs-title" data-i18n="sport.prsTitle">Personal bests</h3>
+  <div class="pr-grid" id="sport-prs"></div>
+  <div class="viz-grid sport-viz">
+    <figure class="card chart-card">
+      <h3 class="chart-title" id="monthly-title"></h3>
+      <div class="chart-box"><canvas id="chart-monthly" role="img" aria-label="Running km per month"></canvas></div>
+      <details class="data-table" data-table="monthly"><summary data-i18n="ui.viewTable">View data table</summary></details>
+    </figure>
+    <figure class="card chart-card">
+      <h3 class="chart-title" id="mix-title"></h3>
+      <div class="chart-box chart-box--square"><canvas id="chart-mix" role="img" aria-label="Training time by sport"></canvas></div>
+      <details class="data-table" data-table="mix"><summary data-i18n="ui.viewTable">View data table</summary></details>
+    </figure>
+  </div>
+  <p class="sport-foot muted small"><span id="sport-updated"></span> · <a id="strava-link" href="https://www.strava.com/athletes/84878597" target="_blank" rel="noopener" data-i18n="sport.profile">Strava profile</a> · <span class="powered" data-i18n="sport.powered">Powered by Strava</span></p>
 </section>

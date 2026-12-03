@@ -284,7 +284,7 @@ td { font-variant-numeric: tabular-nums; }
 @media (min-width: 900px) { .car { grid-template-columns: repeat(3, 1fr); gap: 24px; } }
 .car dt { font-weight: 800; color: var(--accent); font-size: .8rem; text-transform: uppercase; letter-spacing: .1em; margin-bottom: 4px; }
 .car dd { margin: 0; color: var(--muted); font-size: .95rem; }
-.more-grid { display: grid; gap: 16px; padding-bottom: 72px; }
+.more-grid { display: grid; gap: 16px; }
 @media (min-width: 768px) { .more-grid { grid-template-columns: repeat(2, 1fr); } }
 .more p:last-child { margin: 0; }
 
@@ -371,3 +371,24 @@ td { font-variant-numeric: tabular-nums; }
   .mini-kpi .kpi-label { margin: 0; }
   .mini-kpi strong { font-size: 1.25rem; text-align: right; }
 }
+
+/* --------------------- job tags, side projects, sport ------------------ */
+.job-tags { list-style: none; padding: 0; margin: 0 0 12px; display: flex; flex-wrap: wrap; gap: 6px; }
+.job-tags li { font-size: .74rem; font-weight: 700; padding: 3px 9px; border-radius: 99px; background: var(--accent-soft); color: var(--accent); }
+.bullet-label { color: var(--text); }
+.bullet-label::after { content: " —"; color: var(--muted); font-weight: 400; }
+.side-grid { display: grid; gap: 16px; }
+@media (min-width: 768px) { .side-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1100px) { .side-grid { grid-template-columns: repeat(3, 1fr); } }
+.side { display: flex; flex-direction: column; }
+.side .job-tags { margin-top: auto; padding-top: 8px; }
+.side .read-more { margin-top: 10px; }
+.sport-prs-title { margin: 24px 0 10px; }
+.pr-grid { display: grid; gap: 10px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 768px) { .pr-grid { grid-template-columns: repeat(4, 1fr); } }
+.pr { border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; background: var(--surface-2); }
+.pr strong { display: block; font-size: clamp(1.2rem, 3.2vw, 1.6rem); font-weight: 800; font-variant-numeric: tabular-nums; }
+.pr .kpi-label { margin: 0 0 2px; }
+.sport-viz { margin-top: 20px; }
+.sport-foot { margin: 16px 0 0; padding-bottom: 72px; }
+.powered { font-weight: 700; color: var(--text); }

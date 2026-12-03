@@ -48,3 +48,29 @@ node tests/check.js http://127.0.0.1:4000/Portfolio-2027 screenshots
 ```
 
 Lo script (Playwright) fa screenshot a 390 / 768 / 1440 px in tutte le lingue, verifica overflow orizzontale, grafici disegnati, switch lingua/tema, generazione CV e che ogni link interno risponda 200.
+
+## Sezione sport: dati Strava aggiornati ogni giorno
+
+I numeri della sezione "Oltre il lavoro" (pagina Progetti) vengono da `assets/data/strava.json`.
+Il workflow `.github/workflows/strava-sync.yml` gira ogni giorno alle 04:17 UTC. Legge da Strava le attività dell'anno in corso, ricalcola i totali e, se sono cambiati, fa un commit del file: il sito si aggiorna da solo.
+I **record personali** (`prs`, in secondi) non arrivano dall'API: si modificano a mano nello stesso file.
+
+### Attivazione (una volta sola)
+
+1. Vai su https://www.strava.com/settings/api e crea un'applicazione. Nel campo *Authorization Callback Domain* scrivi `localhost`. Annota **Client ID** e **Client Secret**.
+2. Apri nel browser questo indirizzo, dopo aver sostituito `CLIENT_ID` con il tuo:
+   `https://www.strava.com/oauth/authorize?client_id=CLIENT_ID&response_type=code&redirect_uri=http://localhost&approval_prompt=force&scope=read,activity:read_all`
+   Autorizza. La pagina che si apre darà errore, è normale: copia dalla barra degli indirizzi il valore dopo `code=`.
+3. Scambia il codice con il refresh token (da un terminale):
+   ```bash
+   curl -X POST https://www.strava.com/oauth/token -d client_id=CLIENT_ID -d client_secret=CLIENT_SECRET -d code=CODICE -d grant_type=authorization_code
+   ```
+   Nella risposta copia il valore di `refresh_token`.
+4. Su GitHub: **Settings → Secrets and variables → Actions → New repository secret**. Crea tre secret: `STRAVA_CLIENT_ID`, `STRAVA_CLIENT_SECRET`, `STRAVA_REFRESH_TOKEN`.
+5. Avvia il primo aggiornamento: **Actions → Strava daily sync → Run workflow**.
+
+Finché i secret non ci sono, il workflow termina senza errori e il sito mostra l'ultima fotografia salvata.
+
+## Side project
+
+Si modificano in `assets/js/i18n.js` → `side.items`, in ogni lingua. Ogni progetto ha `when`, `title`, `text`, `tags` e un `link` facoltativo.

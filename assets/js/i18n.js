@@ -146,12 +146,14 @@
         'Implemented the BforeAI anti-phishing system (-40% threats) and developed SMASH transaction-blocking algorithms for fraud prevention.',
         'Led the “Road to Paperless” initiative: 500+ financial advisors digitized via the TrueScreen app, -60% paper usage.',
         'Automated data workflows with KNIME and Databricks, improving processing efficiency by 35%.'] },
-      kpmg: { role: 'Senior Consultant, CIO Advisory – IT Strategy (Bank-Insurance)', bullets: [
-        'Led a EUR 310M outsourcing partnership (BCC SI x Accenture) for Core Banking and Data Platform.',
-        'Managed a EUR 800M infrastructure carve-out (ICCREA x Kyndryl) from IBM to Microsoft.',
-        'IT due diligence for the Allianz x UniCredit JV: EUR 15M in annual cost-saving opportunities.',
-        'Executive CIO KPI dashboard (Power BI) for BNP Paribas: 20+ critical metrics, -50% reporting time.',
-        'Advised Intesa Sanpaolo, UniCredit, ICCREA and Nexi on Patent Box tax incentives: EUR 10M+ in annual tax savings.'] },
+      kpmg: { role: 'Senior Consultant, CIO Advisory – IT Strategy (Bank-Insurance)',
+        tags: ['M&A', 'IT Due Diligence', 'Carve-out', 'Strategic Sourcing', 'CIO Performance', 'Tax incentives'],
+        bullets: [
+        ['M&A – IT due diligence', 'Conducted the IT due diligence for the Allianz x UniCredit joint venture (100% ownership), identifying EUR 15M in annual cost-saving opportunities.'],
+        ['Carve-out', 'Managed a EUR 800M infrastructure carve-out (ICCREA x Kyndryl) from IBM to Microsoft.'],
+        ['Strategic sourcing', 'Led a EUR 310M outsourcing partnership (BCC SI x Accenture) focused on Core Banking and Data Platform.'],
+        ['CIO performance', 'Developed an executive CIO KPI dashboard (Power BI) for BNP Paribas, tracking over twenty critical metrics and cutting reporting time by 50%.'],
+        ['Tax & innovation', 'Advised Intesa Sanpaolo, UniCredit, ICCREA and Nexi Group on Patent Box tax incentives, generating over EUR 10M in annual tax savings.']] },
       ca: { role: 'Innovation Specialist – IT Governance & Sourcing Management', bullets: [
         'Consolidated 77 ticketing systems into ServiceNow: -25% IT service costs, +40% SLA compliance.',
         'Designed an AWS-based Enterprise Architecture framework for the BPM Joint Venture blueprint, scalable to 10,000+ users.',
@@ -194,7 +196,7 @@
         result: '40% reduction in detected threats on digital channels and an integration roadmap approved by the steering committee. Added digitization of 500+ financial advisors via TrueScreen (-60% paper).'
       },
       kpmg: {
-        tag: 'Sourcing · EUR 1.1B', title: 'Carve-out and outsourcing partnerships worth EUR 1.1B+',
+        tag: 'M&A · Sourcing · EUR 1.1B', title: 'M&A due diligence, carve-out and outsourcing worth EUR 1.1B+',
         metrics: { deal: 'Deal value', savings: 'Savings found', reporting: 'Reporting' },
         context: 'Two cooperative banking groups had to redefine their IT sourcing model: core banking and data platform on one side, an infrastructure carve-out on the other, under DORA regulatory constraints.',
         action: 'I built the business cases, service perimeters and SLAs for the BCC SI x Accenture partnership (EUR 310M) and the ICCREA x Kyndryl carve-out (EUR 800M), including the IBM → Microsoft migration plan. I ran the IT due diligence for the Allianz x UniCredit JV.',
@@ -221,6 +223,23 @@
       none: 'No articles in this language yet — showing all languages.',
       contactTitle: 'Contacts', contactSub: 'Open to CIO advisory, IT strategy and digital transformation roles. Available for relocation.',
       phone: 'Phone'
+    },
+    side: {
+      title: 'Side projects', sub: 'Hackathons, programmes and things I build outside the day job.',
+      items: [
+        { id: 'buildathon', when: 'Nov 2025 · Milan', title: 'Buildathon @ Milan — ElevenLabs × Lovable', text: 'One-day build sprint (10:00–22:00) hosted at Underdogs Group by the Fonderia builder community: from idea to working prototype in a day, using ElevenLabs voice AI and Lovable.', tags: ['GenAI', 'Voice AI', 'ElevenLabs', 'Lovable'] },
+        { id: 'masterz', when: '2022 · MasterZ', title: 'Blockchain project work for Crédit Agricole & BlockInvest', text: 'Selected for the MasterZ programme in Blockchain & Digital Assets. In a team of four I developed the project work set by the partners Crédit Agricole & BlockInvest (May–June 2022), with an intermediate Q&A check-in with the partner.', tags: ['Blockchain', 'Digital Assets', 'Team project'] },
+        { id: 'site', when: 'Dec 2026 · GitHub', title: 'This portfolio', text: 'Static, trilingual site with interactive charts, articles written as single Markdown files and a daily GitHub Actions batch that syncs my Strava numbers.', tags: ['Jekyll', 'Chart.js', 'GitHub Actions', 'Strava API'], link: 'https://github.com/imonlyalobster/Portfolio-2027' }
+      ]
+    },
+    sport: {
+      title: 'Beyond work: endurance',
+      lead: 'Running is where I recharge — and where I practise the habits I bring to IT programmes: a plan, data, consistency and honest feedback. Road, track and trail, with swimming and cycling as cross-training. Current focus: building aerobic and anaerobic capacity.',
+      kpis: { km: 'Running km in {year}', runs: 'Runs in {year}', hours: 'Training hours in {year}', elev: 'Running elevation gain (m)' },
+      prsTitle: 'Personal bests', prs: { '5k': '5K', '10k': '10K', half: 'Half marathon', marathon: 'Marathon' },
+      monthlyTitle: 'Running km per month ({year})', mixTitle: 'Training time by sport ({year})',
+      sports: { run: 'Running', trail: 'Trail running', swim: 'Swimming', bike: 'Cycling', other: 'Other' },
+      updated: 'Data as of {date} · synced daily from Strava', profile: 'Strava profile', powered: 'Powered by Strava', hours: 'h'
     },
     report: {
       title: 'CIO Advisor – IT Strategy, Financial Services', summary: 'Professional summary', kpis: 'Impact metrics',
@@ -290,12 +309,14 @@
         'Implementato il sistema anti-phishing BforeAI (-40% minacce) e sviluppato gli algoritmi SMASH di blocco delle transazioni per la prevenzione frodi.',
         'Guidato l’iniziativa “Road to Paperless”: oltre 500 consulenti finanziari digitalizzati con l’app TrueScreen, -60% di carta.',
         'Automatizzato i workflow dati con KNIME e Databricks, +35% di efficienza di elaborazione.'] },
-      kpmg: { role: 'Senior Consultant, CIO Advisory – IT Strategy (Bancassicurazione)', bullets: [
-        'Guidato una partnership di outsourcing da EUR 310M (BCC SI x Accenture) su Core Banking e Data Platform.',
-        'Gestito un carve-out infrastrutturale da EUR 800M (ICCREA x Kyndryl) da IBM a Microsoft.',
-        'IT due diligence per la JV Allianz x UniCredit: EUR 15M di opportunità di risparmio annuo.',
-        'Dashboard KPI executive per il CIO (Power BI) per BNP Paribas: oltre 20 metriche critiche, -50% tempi di reporting.',
-        'Advisory su Patent Box per Intesa Sanpaolo, UniCredit, ICCREA e Nexi: oltre EUR 10M di risparmi fiscali annui.'] },
+      kpmg: { role: 'Senior Consultant, CIO Advisory – IT Strategy (Bancassicurazione)',
+        tags: ['M&A', 'IT Due Diligence', 'Carve-out', 'Strategic Sourcing', 'CIO Performance', 'Incentivi fiscali'],
+        bullets: [
+        ['M&A – IT due diligence', 'Condotto la IT due diligence per la joint venture Allianz x UniCredit (100% ownership), individuando EUR 15M di opportunità di risparmio annuo.'],
+        ['Carve-out', 'Gestito un carve-out infrastrutturale da EUR 800M (ICCREA x Kyndryl) da IBM a Microsoft.'],
+        ['Strategic sourcing', 'Guidato una partnership di outsourcing da EUR 310M (BCC SI x Accenture) su Core Banking e Data Platform.'],
+        ['CIO performance', 'Sviluppato una dashboard KPI executive per il CIO (Power BI) per BNP Paribas: oltre venti metriche critiche, tempi di reporting -50%.'],
+        ['Fisco e innovazione', 'Advisory su Patent Box per Intesa Sanpaolo, UniCredit, ICCREA e Nexi Group: oltre EUR 10M di risparmi fiscali annui.']] },
       ca: { role: 'Innovation Specialist – IT Governance & Sourcing Management', bullets: [
         'Consolidati 77 sistemi di ticketing in ServiceNow: -25% costi dei servizi IT, +40% compliance SLA.',
         'Progettato un framework di Enterprise Architecture su AWS per il blueprint della Joint Venture BPM, scalabile a oltre 10.000 utenti.',
@@ -338,7 +359,7 @@
         result: '-40% di minacce rilevate sui canali digitali e una roadmap di integrazione approvata dallo steering committee. In più, oltre 500 consulenti finanziari digitalizzati con TrueScreen (-60% di carta).'
       },
       kpmg: {
-        tag: 'Sourcing · EUR 1,1 mld', title: 'Carve-out e partnership di outsourcing per oltre EUR 1,1 mld',
+        tag: 'M&A · Sourcing · EUR 1,1 mld', title: 'Due diligence M&A, carve-out e outsourcing per oltre EUR 1,1 mld',
         metrics: { deal: 'Valore deal', savings: 'Risparmi individuati', reporting: 'Reporting' },
         context: 'Due gruppi bancari cooperativi dovevano ridefinire il proprio modello di sourcing IT: core banking e data platform da un lato, carve-out infrastrutturale dall’altro, nel rispetto dei vincoli DORA.',
         action: 'Ho costruito business case, perimetri di servizio e SLA per la partnership BCC SI x Accenture (EUR 310M) e il carve-out ICCREA x Kyndryl (EUR 800M), incluso il piano di migrazione IBM → Microsoft. Ho condotto la IT due diligence per la JV Allianz x UniCredit.',
@@ -365,6 +386,23 @@
       none: 'Ancora nessun articolo in questa lingua — mostro tutte le lingue.',
       contactTitle: 'Contatti', contactSub: 'Aperto a ruoli in CIO advisory, IT strategy e trasformazione digitale. Disponibile al trasferimento.',
       phone: 'Telefono'
+    },
+    side: {
+      title: 'Side project', sub: 'Hackathon, percorsi e progetti che costruisco fuori dal lavoro.',
+      items: [
+        { id: 'buildathon', when: 'Nov 2025 · Milano', title: 'Buildathon @ Milan — ElevenLabs × Lovable', text: 'Sprint di sviluppo di un giorno (10:00–22:00) da Underdogs Group con la community di builder Fonderia: dall’idea a un prototipo funzionante in una giornata, con la voice AI di ElevenLabs e Lovable.', tags: ['GenAI', 'Voice AI', 'ElevenLabs', 'Lovable'] },
+        { id: 'masterz', when: '2022 · MasterZ', title: 'Project work blockchain per Crédit Agricole & BlockInvest', text: 'Selezionato per il percorso MasterZ in Blockchain & Digital Assets. In un team di quattro persone ho sviluppato il project work proposto dai partner Crédit Agricole & BlockInvest (maggio–giugno 2022), con un check intermedio di Q&A con il partner.', tags: ['Blockchain', 'Digital Assets', 'Team project'] },
+        { id: 'site', when: 'Dic 2026 · GitHub', title: 'Questo portfolio', text: 'Sito statico in tre lingue con grafici interattivi, articoli scritti come singoli file Markdown e un batch giornaliero su GitHub Actions che sincronizza i miei numeri di Strava.', tags: ['Jekyll', 'Chart.js', 'GitHub Actions', 'Strava API'], link: 'https://github.com/imonlyalobster/Portfolio-2027' }
+      ]
+    },
+    sport: {
+      title: 'Oltre il lavoro: endurance',
+      lead: 'La corsa è il posto in cui ricarico le energie — e in cui alleno le stesse abitudini che porto nei programmi IT: un piano, i dati, la costanza e un feedback onesto. Strada, pista e trail, con nuoto e bici come allenamento complementare. Obiettivo attuale: aumentare la capacità aerobica e anaerobica.',
+      kpis: { km: 'Km di corsa nel {year}', runs: 'Uscite di corsa nel {year}', hours: 'Ore di allenamento nel {year}', elev: 'Dislivello di corsa (m)' },
+      prsTitle: 'Record personali', prs: { '5k': '5K', '10k': '10K', half: 'Mezza maratona', marathon: 'Maratona' },
+      monthlyTitle: 'Km di corsa al mese ({year})', mixTitle: 'Tempo di allenamento per sport ({year})',
+      sports: { run: 'Corsa', trail: 'Trail running', swim: 'Nuoto', bike: 'Bici', other: 'Altro' },
+      updated: 'Dati al {date} · sincronizzati ogni giorno da Strava', profile: 'Profilo Strava', powered: 'Powered by Strava', hours: 'h'
     },
     report: {
       title: 'CIO Advisor – IT Strategy, Financial Services', summary: 'Profilo professionale', kpis: 'Metriche di impatto',
@@ -434,12 +472,14 @@
         'Implanté el sistema anti-phishing BforeAI (-40% amenazas) y desarrollé los algoritmos SMASH de bloqueo de transacciones para prevenir el fraude.',
         'Lideré la iniciativa “Road to Paperless”: más de 500 asesores financieros digitalizados con la app TrueScreen, -60% de papel.',
         'Automaticé flujos de datos con KNIME y Databricks, +35% de eficiencia de procesamiento.'] },
-      kpmg: { role: 'Senior Consultant, CIO Advisory – IT Strategy (Banca-Seguros)', bullets: [
-        'Lideré una alianza de outsourcing de EUR 310 M (BCC SI x Accenture) para Core Banking y Data Platform.',
-        'Gestioné un carve-out de infraestructura de EUR 800 M (ICCREA x Kyndryl) de IBM a Microsoft.',
-        'IT due diligence para la JV Allianz x UniCredit: EUR 15 M en oportunidades de ahorro anual.',
-        'Dashboard ejecutivo de KPI para el CIO (Power BI) para BNP Paribas: más de 20 métricas críticas, -50% de tiempo de reporting.',
-        'Asesoré a Intesa Sanpaolo, UniCredit, ICCREA y Nexi sobre incentivos fiscales Patent Box: más de EUR 10 M de ahorro fiscal anual.'] },
+      kpmg: { role: 'Senior Consultant, CIO Advisory – IT Strategy (Banca-Seguros)',
+        tags: ['M&A', 'IT Due Diligence', 'Carve-out', 'Strategic Sourcing', 'CIO Performance', 'Incentivos fiscales'],
+        bullets: [
+        ['M&A – IT due diligence', 'Dirigí la IT due diligence de la joint venture Allianz x UniCredit (100% ownership), identificando EUR 15 M en oportunidades de ahorro anual.'],
+        ['Carve-out', 'Gestioné un carve-out de infraestructura de EUR 800 M (ICCREA x Kyndryl) de IBM a Microsoft.'],
+        ['Strategic sourcing', 'Lideré una alianza de outsourcing de EUR 310 M (BCC SI x Accenture) centrada en Core Banking y Data Platform.'],
+        ['CIO performance', 'Desarrollé un dashboard ejecutivo de KPI para el CIO (Power BI) para BNP Paribas: más de veinte métricas críticas, -50% de tiempo de reporting.'],
+        ['Fiscalidad e innovación', 'Asesoré a Intesa Sanpaolo, UniCredit, ICCREA y Nexi Group sobre incentivos fiscales Patent Box: más de EUR 10 M de ahorro fiscal anual.']] },
       ca: { role: 'Innovation Specialist – IT Governance & Sourcing Management', bullets: [
         'Consolidé 77 sistemas de ticketing en ServiceNow: -25% de costes de servicios IT, +40% de cumplimiento de SLA.',
         'Diseñé un marco de Enterprise Architecture sobre AWS para el blueprint de la Joint Venture BPM, escalable a más de 10.000 usuarios.',
@@ -482,7 +522,7 @@
         result: '-40% de amenazas detectadas en canales digitales y una hoja de ruta de integración aprobada por el comité de dirección. Además, más de 500 asesores digitalizados con TrueScreen (-60% de papel).'
       },
       kpmg: {
-        tag: 'Sourcing · EUR 1.100 M', title: 'Carve-out y alianzas de outsourcing por más de EUR 1.100 M',
+        tag: 'M&A · Sourcing · EUR 1.100 M', title: 'Due diligence M&A, carve-out y outsourcing por más de EUR 1.100 M',
         metrics: { deal: 'Valor del acuerdo', savings: 'Ahorro identificado', reporting: 'Reporting' },
         context: 'Dos grupos bancarios cooperativos debían redefinir su modelo de sourcing IT: core banking y data platform por un lado, un carve-out de infraestructura por otro, bajo las restricciones de DORA.',
         action: 'Elaboré los business cases, perímetros de servicio y SLA para la alianza BCC SI x Accenture (EUR 310 M) y el carve-out ICCREA x Kyndryl (EUR 800 M), incluido el plan de migración IBM → Microsoft. Dirigí la IT due diligence de la JV Allianz x UniCredit.',
@@ -509,6 +549,23 @@
       none: 'Aún no hay artículos en este idioma — se muestran todos los idiomas.',
       contactTitle: 'Contacto', contactSub: 'Abierto a roles de CIO advisory, IT strategy y transformación digital. Disponible para reubicación.',
       phone: 'Teléfono'
+    },
+    side: {
+      title: 'Proyectos personales', sub: 'Hackathons, programas y cosas que construyo fuera del trabajo.',
+      items: [
+        { id: 'buildathon', when: 'Nov 2025 · Milán', title: 'Buildathon @ Milan — ElevenLabs × Lovable', text: 'Sprint de desarrollo de un día (10:00–22:00) en Underdogs Group con la comunidad de builders Fonderia: de la idea a un prototipo funcional en un día, con la IA de voz de ElevenLabs y Lovable.', tags: ['GenAI', 'Voice AI', 'ElevenLabs', 'Lovable'] },
+        { id: 'masterz', when: '2022 · MasterZ', title: 'Project work de blockchain para Crédit Agricole & BlockInvest', text: 'Seleccionado para el programa MasterZ en Blockchain & Digital Assets. En un equipo de cuatro personas desarrollé el project work propuesto por los partners Crédit Agricole & BlockInvest (mayo–junio de 2022), con una sesión intermedia de Q&A con el partner.', tags: ['Blockchain', 'Digital Assets', 'Proyecto en equipo'] },
+        { id: 'site', when: 'Dic 2026 · GitHub', title: 'Este portfolio', text: 'Sitio estático en tres idiomas con gráficos interactivos, artículos escritos como un único archivo Markdown y un batch diario en GitHub Actions que sincroniza mis cifras de Strava.', tags: ['Jekyll', 'Chart.js', 'GitHub Actions', 'Strava API'], link: 'https://github.com/imonlyalobster/Portfolio-2027' }
+      ]
+    },
+    sport: {
+      title: 'Más allá del trabajo: resistencia',
+      lead: 'Correr es donde recargo energía — y donde entreno los mismos hábitos que aplico en los programas IT: un plan, datos, constancia y feedback honesto. Asfalto, pista y trail, con natación y ciclismo como entrenamiento complementario. Objetivo actual: aumentar la capacidad aeróbica y anaeróbica.',
+      kpis: { km: 'Km corriendo en {year}', runs: 'Salidas a correr en {year}', hours: 'Horas de entrenamiento en {year}', elev: 'Desnivel corriendo (m)' },
+      prsTitle: 'Marcas personales', prs: { '5k': '5K', '10k': '10K', half: 'Media maratón', marathon: 'Maratón' },
+      monthlyTitle: 'Km corriendo por mes ({year})', mixTitle: 'Tiempo de entrenamiento por deporte ({year})',
+      sports: { run: 'Carrera', trail: 'Trail running', swim: 'Natación', bike: 'Ciclismo', other: 'Otros' },
+      updated: 'Datos a {date} · sincronizados a diario desde Strava', profile: 'Perfil de Strava', powered: 'Powered by Strava', hours: 'h'
     },
     report: {
       title: 'CIO Advisor – IT Strategy, Financial Services', summary: 'Perfil profesional', kpis: 'Métricas de impacto',

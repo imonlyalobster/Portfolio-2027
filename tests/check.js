@@ -11,7 +11,9 @@ const PAGES = ['/', '/experience/', '/projects/', '/blog/', '/blog/2026/12/benve
 
 (async () => {
   fs.mkdirSync(OUT, { recursive: true });
-  const browser = await chromium.launch();
+  // Behind a proxy (e.g. cloud sandboxes) use it for remote URLs.
+  const proxy = process.env.HTTPS_PROXY && !BASE.includes('127.0.0.1') ? { server: process.env.HTTPS_PROXY } : undefined;
+  const browser = await chromium.launch(proxy ? { proxy } : {});
   const problems = [];
   const links = new Set();
   for (const w of WIDTHS) {

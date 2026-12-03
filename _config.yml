@@ -16,6 +16,8 @@ contacts:
   portfolio: "https://portfoliopiraccinimattia.lovable.app"
 
 markdown: kramdown
+plugins:
+  - jekyll-sitemap
 permalink: /blog/:year/:month/:title/
 timezone: Europe/Rome
 
@@ -32,6 +34,7 @@ exclude:
   - Gemfile
   - Gemfile.lock
   - tests/
+  - scripts/
   - docs/
   - node_modules/
   - package.json
