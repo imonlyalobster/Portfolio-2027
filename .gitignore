@@ -1,5 +1,6 @@
-_site/
 .jekyll-cache/
 .jekyll-metadata
 .sass-cache/
+__pycache__/
+_site/
 node_modules/
