@@ -243,7 +243,9 @@ td { font-variant-numeric: tabular-nums; }
 
 /* ------------------------------ explore -------------------------------- */
 .explore-grid { display: grid; gap: 16px; padding-bottom: 72px; }
-@media (min-width: 768px) { .explore-grid { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 768px) { .explore-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1100px) { .explore-grid { grid-template-columns: repeat(4, 1fr); } }
+.explore-stat { color: var(--accent); font-size: 1.05rem; }
 .explore-card { display: flex; flex-direction: column; gap: 8px; color: var(--text); position: relative; }
 .explore-card:hover { text-decoration: none; border-color: var(--accent); transform: translateY(-3px); }
 .explore-kicker { font-weight: 800; font-size: 1.15rem; }
@@ -392,3 +394,12 @@ td { font-variant-numeric: tabular-nums; }
 .sport-viz { margin-top: 20px; }
 .sport-foot { margin: 16px 0 0; padding-bottom: 72px; }
 .powered { font-weight: 700; color: var(--text); }
+
+/* Projects: in-page section navigation */
+.section[id] { scroll-margin-top: 84px; }
+.jump-nav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: -8px; margin-bottom: 8px; }
+.jump-nav a { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); color: var(--text); font-size: .9rem; }
+.jump-nav a:hover { text-decoration: none; border-color: var(--accent); }
+.jump-nav span { color: var(--muted); font-size: .78rem; font-weight: 700; }
+.jump-nav b { font-weight: 600; }
+.jump-nav .jump-sport { border-color: var(--accent); }

@@ -116,7 +116,8 @@
       coreTitle: 'Core competencies', exploreTitle: 'Explore',
       exploreExperience: 'Career timeline, skills, certifications and education.',
       exploreProjects: 'Case studies with context, action and measured results.',
-      exploreBlog: 'Articles on IT strategy, sourcing, regulation and automation — plus contacts.'
+      exploreBlog: 'Articles on IT strategy, sourcing, regulation and automation — plus contacts.',
+      exploreSport: 'Endurance', exploreSportText: 'Running and trail running, with my Strava numbers synced every day.', exploreSportStat: '{km} km run in {year}'
     },
     chart: { both: 'Both', start: 'Start', today: 'Today', points: 'points', level: 'Level', months: 'Months', change: 'Change', total: 'Total' },
     vals: {},
@@ -173,6 +174,7 @@
       bnp: 'CIO KPI dashboard', nexi: 'Payments & channels', intesa: 'Sourcing & governance'
     },
     proj: {
+      jump: { label: 'On this page', results: 'Results', cases: 'Case studies', more: 'Other engagements', side: 'Side projects', sport: 'Endurance' },
       eyebrow: 'Case studies', title: 'Projects & results',
       lead: 'Context, action, result: what was at stake, what I did, and what changed.',
       chartsTitle: 'Results in numbers', dealsTitle: 'Outsourcing value by deal (EUR M)',
@@ -281,7 +283,8 @@
       coreTitle: 'Competenze chiave', exploreTitle: 'Esplora',
       exploreExperience: 'Percorso professionale, skill, certificazioni e formazione.',
       exploreProjects: 'Case study con contesto, azione e risultati misurati.',
-      exploreBlog: 'Articoli su IT strategy, sourcing, normative e automazione — e contatti.'
+      exploreBlog: 'Articoli su IT strategy, sourcing, normative e automazione — e contatti.',
+      exploreSport: 'Endurance', exploreSportText: 'Corsa e trail, con i miei numeri Strava aggiornati ogni giorno.', exploreSportStat: '{km} km di corsa nel {year}'
     },
     chart: { both: 'Entrambi', start: 'Inizio', today: 'Oggi', points: 'punti', level: 'Livello', months: 'Mesi', change: 'Variazione', total: 'Totale' },
     vals: { 'EUR 1.1B+': 'EUR 1,1 mld+', 'EUR 15M/yr': 'EUR 15M/anno', '2,000+/yr': '2.000+/anno' },
@@ -339,6 +342,7 @@
       bnp: 'Dashboard KPI del CIO', nexi: 'Pagamenti e canali', intesa: 'Sourcing e governance'
     },
     proj: {
+      jump: { label: 'In questa pagina', results: 'Risultati', cases: 'Case study', more: 'Altri incarichi', side: 'Side project', sport: 'Endurance' },
       eyebrow: 'Case study', title: 'Progetti e risultati',
       lead: 'Contesto, azione, risultato: cosa c’era in gioco, cosa ho fatto e cosa è cambiato.',
       chartsTitle: 'I risultati in numeri', dealsTitle: 'Valore dell’outsourcing per deal (EUR M)',
@@ -447,7 +451,8 @@
       coreTitle: 'Competencias clave', exploreTitle: 'Explorar',
       exploreExperience: 'Trayectoria profesional, habilidades, certificaciones y formación.',
       exploreProjects: 'Casos de estudio con contexto, acción y resultados medidos.',
-      exploreBlog: 'Artículos sobre IT strategy, sourcing, regulación y automatización — y contacto.'
+      exploreBlog: 'Artículos sobre IT strategy, sourcing, regulación y automatización — y contacto.',
+      exploreSport: 'Endurance', exploreSportText: 'Running y trail, con mis datos de Strava actualizados cada día.', exploreSportStat: '{km} km corridos en {year}'
     },
     chart: { both: 'Ambos', start: 'Inicio', today: 'Hoy', points: 'puntos', level: 'Nivel', months: 'Meses', change: 'Variación', total: 'Total' },
     vals: { 'EUR 1.1B+': 'EUR 1.100 M+', 'EUR 15M/yr': 'EUR 15 M/año', '2,000+/yr': '2.000+/año' },
@@ -505,6 +510,7 @@
       bnp: 'Dashboard de KPI del CIO', nexi: 'Pagos y canales', intesa: 'Sourcing y gobierno'
     },
     proj: {
+      jump: { label: 'En esta página', results: 'Resultados', cases: 'Casos', more: 'Otros proyectos', side: 'Proyectos personales', sport: 'Endurance' },
       eyebrow: 'Casos de estudio', title: 'Proyectos y resultados',
       lead: 'Contexto, acción, resultado: qué estaba en juego, qué hice y qué cambió.',
       chartsTitle: 'Resultados en cifras', dealsTitle: 'Valor del outsourcing por acuerdo (EUR M)',
