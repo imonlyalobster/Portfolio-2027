@@ -1,0 +1,18 @@
+<footer class="site-footer" id="contacts">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-title">Mattia Piraccini</p>
+      <p class="muted" data-i18n="footer.tagline">CIO Advisor · IT Strategy · Financial Services — Milan, Italy</p>
+    </div>
+    <ul class="footer-links">
+      <li><a href="mailto:{{ site.contacts.email }}">{{ site.contacts.email }}</a></li>
+      <li><a href="tel:{{ site.contacts.phone_href }}">{{ site.contacts.phone }}</a></li>
+      <li><a href="{{ site.contacts.linkedin }}" target="_blank" rel="noopener">LinkedIn</a></li>
+      <li><button type="button" class="link-btn js-download-cv" data-i18n="ui.downloadCv">Download CV</button></li>
+    </ul>
+  </div>
+  <div class="wrap footer-bottom muted">
+    <span>© {{ site.time | date: '%Y' }} Mattia Piraccini</span>
+    <span data-i18n="footer.built">Static site · GitHub Pages</span>
+  </div>
+</footer>

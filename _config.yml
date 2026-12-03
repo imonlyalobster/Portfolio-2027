@@ -1,0 +1,38 @@
+# Site settings — GitHub Pages builds this folder with Jekyll automatically.
+title: "Mattia Piraccini"
+description: "CIO Advisor · IT Strategy · Financial Services — portfolio, case studies and insights."
+author: "Mattia Piraccini"
+# For a repo named <username>.github.io leave baseurl empty.
+# For a project repo (e.g. "portfolio") set baseurl: "/portfolio".
+baseurl: "/Portfolio-2027"
+url: "https://imonlyalobster.github.io"
+
+# Public contacts shown on the site (from the CV).
+contacts:
+  email: "piraccinimattia97@gmail.com"
+  phone: "+39 349 301 6936"
+  phone_href: "+393493016936"
+  linkedin: "https://www.linkedin.com/in/mattiapiraccini/"
+  portfolio: "https://portfoliopiraccinimattia.lovable.app"
+
+markdown: kramdown
+permalink: /blog/:year/:month/:title/
+timezone: Europe/Rome
+
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+      lang: it
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - tests/
+  - docs/
+  - node_modules/
+  - package.json
+  - package-lock.json

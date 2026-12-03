@@ -1,0 +1,18 @@
+---
+layout: default
+---
+<article class="wrap post" lang="{{ page.lang }}">
+  <a class="back-link" href="{{ '/blog/' | relative_url }}">← <span data-i18n="blog.back">All insights</span></a>
+  <header class="post-header">
+    <p class="eyebrow">
+      <time datetime="{{ page.date | date_to_xmlschema }}" data-date="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: '%d/%m/%Y' }}</time>
+      · <span class="lang-badge">{{ page.lang | upcase }}</span>
+      {% if page.tags.size > 0 %}· {{ page.tags | join: ' · ' }}{% endif %}
+    </p>
+    <h1>{{ page.title }}</h1>
+    {% if page.description %}<p class="lead">{{ page.description }}</p>{% endif %}
+  </header>
+  <div class="prose">
+    {{ content }}
+  </div>
+</article>

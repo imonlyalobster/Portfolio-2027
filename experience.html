@@ -1,0 +1,75 @@
+---
+layout: default
+page_id: experience
+title: "Experience"
+permalink: /experience/
+---
+<section class="wrap page-hero reveal">
+  <p class="eyebrow" data-i18n="exp.eyebrow">Career</p>
+  <h1 data-i18n="exp.title">Experience &amp; skills</h1>
+  <p class="lead" data-i18n="exp.lead">Three Financial Services organizations, one thread: IT strategy that turns into measurable results.</p>
+  <dl class="facts" id="facts"></dl>
+</section>
+
+<section class="wrap section" aria-labelledby="timeline-title">
+  <div class="section-head">
+    <p class="section-num">01</p>
+    <h2 id="timeline-title" data-i18n="exp.timelineTitle">Career timeline</h2>
+  </div>
+  <ol class="timeline" id="timeline"></ol>
+</section>
+
+<section class="wrap section" aria-labelledby="split-title">
+  <div class="section-head">
+    <p class="section-num">02</p>
+    <h2 id="split-title" data-i18n="exp.splitTitle">Where the time went</h2>
+    <p class="section-sub muted" data-i18n="exp.splitSub">Months per organization, calculated up to today.</p>
+  </div>
+  <div class="viz-grid">
+    <figure class="card chart-card">
+      <h3 class="chart-title" data-i18n="exp.monthsTitle">Months per organization</h3>
+      <div class="chart-box chart-box--square"><canvas id="chart-months" role="img" data-i18n-aria="exp.monthsTitle" aria-label="Months per organization"></canvas></div>
+      <figcaption class="muted small" id="months-total"></figcaption>
+      <details class="data-table" data-table="months"><summary data-i18n="ui.viewTable">View data table</summary></details>
+    </figure>
+    <figure class="card chart-card">
+      <h3 class="chart-title" data-i18n="exp.stackTitle">Technical stack level (1–5)</h3>
+      <div class="chart-box"><canvas id="chart-stack" role="img" data-i18n-aria="exp.stackTitle" aria-label="Technical stack level"></canvas></div>
+      <figcaption class="muted small" data-i18n="exp.stackCaption">Self-assessment from the CV. Hover a bar for the tools.</figcaption>
+      <details class="data-table" data-table="stack"><summary data-i18n="ui.viewTable">View data table</summary></details>
+    </figure>
+  </div>
+</section>
+
+<section class="wrap section" aria-labelledby="certs-title">
+  <div class="section-head">
+    <p class="section-num">03</p>
+    <h2 id="certs-title" data-i18n="exp.certsTitle">Certifications</h2>
+  </div>
+  <ul class="chips chips-lg" data-list="certs"></ul>
+</section>
+
+<section class="wrap section two-col" aria-labelledby="edu-title">
+  <div>
+    <div class="section-head">
+      <p class="section-num">04</p>
+      <h2 id="edu-title" data-i18n="exp.eduTitle">Education</h2>
+    </div>
+    <ol class="edu-list" id="education"></ol>
+  </div>
+  <div>
+    <div class="section-head">
+      <p class="section-num">05</p>
+      <h2 data-i18n="exp.langTitle">Languages</h2>
+    </div>
+    <ul class="lang-levels" id="languages"></ul>
+  </div>
+</section>
+
+<section class="wrap section" aria-labelledby="clients-title">
+  <div class="section-head">
+    <p class="section-num">06</p>
+    <h2 id="clients-title" data-i18n="exp.clientsTitle">Clients &amp; organizations</h2>
+  </div>
+  <div class="two-col" id="clients"></div>
+</section>
