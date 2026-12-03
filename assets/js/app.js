@@ -214,6 +214,12 @@
         (it.link ? '<a class="read-more" href="' + esc(it.link) + '" target="_blank" rel="noopener">GitHub →</a>' : '') + '</article>';
     }).join('');
   }
+  function renderHomeSport() {
+    var el = $('#home-sport-stat'), sd = state.strava;
+    if (!el || !sd) return;
+    el.textContent = t().home.exploreSportStat.replace('{km}', formatNum(sd.ytd.km, 0)).replace('{year}', sd.year);
+    el.hidden = false;
+  }
   var SPORT_ORDER = ['run', 'trail', 'swim', 'bike', 'other'];
   function renderSport() {
     var sd = state.strava, tr = t();
@@ -236,10 +242,10 @@
     if (sd.profile) $('#strava-link').href = sd.profile;
   }
   function loadStrava() {
-    if (!$('#sport-kpis') || state.strava) return;
+    if ((!$('#sport-kpis') && !$('#home-sport-stat')) || state.strava) return;
     fetch((window.SITE.baseurl || '') + '/assets/data/strava.json', { cache: 'no-cache' })
       .then(function (r) { return r.json(); })
-      .then(function (d) { state.strava = d; renderSport(); renderTables(); if (window.MPCharts) window.MPCharts.renderAll(t(), lang(), state); })
+      .then(function (d) { state.strava = d; renderSport(); renderHomeSport(); renderTables(); if (window.MPCharts) window.MPCharts.renderAll(t(), lang(), state); })
       .catch(function () { var s2 = $('#sport'); if (s2) s2.hidden = true; });
   }
 
@@ -363,6 +369,7 @@
     renderProjects();
     renderSide();
     renderSport();
+    renderHomeSport();
     renderTables();
     filterPosts();
     reveal();
