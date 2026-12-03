@@ -2,7 +2,15 @@
 <html lang="en" data-page="{{ page.page_id | default: 'post' }}">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    /* "Desktop version" chosen on a phone: lay the page out at 1280 px, zoomed to fit. */
+    (function () {
+      var c = 'width=device-width, initial-scale=1';
+      try { if (localStorage.getItem('mp-view') === 'desktop' && Math.min(screen.width, screen.height) < 768) c = 'width=1280'; } catch (e) { /* private mode */ }
+      document.write('<meta name="viewport" content="' + c + '">');
+    })();
+  </script>
+  <noscript><meta name="viewport" content="width=device-width, initial-scale=1"></noscript>
   <title>{% if page.title %}{{ page.title }} · {% endif %}{{ site.title }}</title>
   <meta name="description" content="{{ page.description | default: site.description }}">
   <meta name="author" content="{{ site.author }}">
@@ -26,6 +34,11 @@
       var l = localStorage.getItem('mp-lang');
       if (!l) { var n = (navigator.language || 'en').slice(0, 2); l = (n === 'it' || n === 'es') ? n : 'en'; }
       d.setAttribute('lang', l);
+      /* View mode: inside the app preview, or "desktop version" forced on a phone. */
+      if (window.self !== window.top) d.setAttribute('data-embed', '1');
+      if (localStorage.getItem('mp-view') === 'desktop' && Math.min(screen.width, screen.height) < 768) {
+        d.setAttribute('data-view', 'desktop');
+      }
     })();
   </script>
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
