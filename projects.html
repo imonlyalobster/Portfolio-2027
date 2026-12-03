@@ -1,0 +1,49 @@
+---
+layout: default
+page_id: projects
+title: "Projects"
+permalink: /projects/
+---
+<section class="wrap page-hero reveal">
+  <p class="eyebrow" data-i18n="proj.eyebrow">Case studies</p>
+  <h1 data-i18n="proj.title">Projects &amp; results</h1>
+  <p class="lead" data-i18n="proj.lead">Context, action, result: what was at stake, what I did, and what changed.</p>
+</section>
+
+<section class="wrap section" aria-labelledby="impact-title">
+  <div class="section-head">
+    <p class="section-num">01</p>
+    <h2 id="impact-title" data-i18n="proj.chartsTitle">Results in numbers</h2>
+  </div>
+  <div class="viz-grid">
+    <figure class="card chart-card">
+      <h3 class="chart-title" data-i18n="proj.dealsTitle">Outsourcing value by deal (EUR M)</h3>
+      <div class="chart-box chart-box--square"><canvas id="chart-deals" role="img" data-i18n-aria="proj.dealsTitle" aria-label="Outsourcing value by deal"></canvas></div>
+      <figcaption class="muted small" data-i18n="proj.dealsCaption">EUR 1.1B+ in total value, KPMG – Nolan Norton.</figcaption>
+      <details class="data-table" data-table="deals"><summary data-i18n="ui.viewTable">View data table</summary></details>
+    </figure>
+    <figure class="card chart-card">
+      <h3 class="chart-title" data-i18n="proj.impactTitle">Size of improvement by KPI (%)</h3>
+      <div class="chart-toolbar" role="group" id="impact-filter" data-i18n-aria="ui.filter" aria-label="Filter"></div>
+      <div class="chart-box chart-box--tall"><canvas id="chart-impact" role="img" data-i18n-aria="proj.impactTitle" aria-label="Size of improvement by KPI"></canvas></div>
+      <figcaption class="muted small" data-i18n="proj.impactCaption">Bar length = size of the improvement; the label shows the direction of the KPI.</figcaption>
+      <details class="data-table" data-table="impact"><summary data-i18n="ui.viewTable">View data table</summary></details>
+    </figure>
+  </div>
+</section>
+
+<section class="wrap section" aria-labelledby="cases-title">
+  <div class="section-head">
+    <p class="section-num">02</p>
+    <h2 id="cases-title" data-i18n="proj.casesTitle">Case studies</h2>
+  </div>
+  <div class="cases" id="cases"></div>
+</section>
+
+<section class="wrap section" aria-labelledby="more-title">
+  <div class="section-head">
+    <p class="section-num">03</p>
+    <h2 id="more-title" data-i18n="proj.moreTitle">Other engagements</h2>
+  </div>
+  <div class="more-grid" id="more-projects"></div>
+</section>

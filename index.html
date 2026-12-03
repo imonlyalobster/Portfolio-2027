@@ -1,0 +1,91 @@
+---
+layout: default
+page_id: home
+title: "CIO Advisor · IT Strategy · Financial Services"
+---
+{% assign photo = site.static_files | where: "path", "/assets/img/profile.jpg" | first %}
+<section class="hero wrap">
+  <div class="hero-text reveal">
+    <p class="eyebrow" data-i18n="hero.eyebrow">CIO Advisor · IT Strategy · Financial Services</p>
+    <h1 class="hero-title">Mattia <span class="accent">Piraccini</span></h1>
+    <p class="lead" data-i18n="hero.lead">CIO Advisor with six years of experience in Financial Services.</p>
+    <ul class="chips" data-list="hero.focus"></ul>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="{{ '/projects/' | relative_url }}" data-i18n="hero.ctaProjects">See case studies</a>
+      <button type="button" class="btn btn-ghost js-download-cv" data-i18n="ui.downloadCv">Download CV</button>
+    </div>
+    <p class="hero-meta muted"><span data-i18n="hero.location">Milan, Italy · Available for relocation</span></p>
+  </div>
+  <div class="hero-visual reveal">
+    <div class="avatar">
+      {% if photo %}<img src="{{ '/assets/img/profile.jpg' | relative_url }}" alt="Mattia Piraccini" width="320" height="320">{% else %}<span class="avatar-mono" aria-hidden="true">MP</span>{% endif %}
+    </div>
+    <ul class="hero-badges" data-list="hero.badges"></ul>
+  </div>
+</section>
+
+<section class="wrap section" aria-labelledby="kpi-title">
+  <div class="section-head">
+    <p class="section-num">01</p>
+    <h2 id="kpi-title" data-i18n="home.kpiTitle">Impact metrics</h2>
+  </div>
+  <div class="kpi-grid" id="kpi-grid"></div>
+</section>
+
+<section class="wrap section" aria-labelledby="radar-title">
+  <div class="section-head">
+    <p class="section-num">02</p>
+    <h2 id="radar-title" data-i18n="home.radarTitle">Competency radar</h2>
+    <p class="section-sub muted" data-i18n="home.radarSub">Competency level at the start of my career vs today (0–100).</p>
+  </div>
+  <div class="viz-grid">
+    <figure class="card chart-card">
+      <div class="chart-toolbar" role="group" data-i18n-aria="ui.filter" aria-label="Filter">
+        <button type="button" class="seg" data-series="both" aria-pressed="true" data-i18n="chart.both">Both</button>
+        <button type="button" class="seg" data-series="start" aria-pressed="false" data-i18n="chart.start">Start</button>
+        <button type="button" class="seg" data-series="today" aria-pressed="false" data-i18n="chart.today">Today</button>
+      </div>
+      <div class="chart-box chart-box--square"><canvas id="chart-radar" role="img" data-i18n-aria="home.radarTitle" aria-label="Competency radar"></canvas></div>
+      <figcaption class="muted small" data-i18n="home.radarCaption">Self-assessment. Click a legend item to hide a series.</figcaption>
+      <details class="data-table" data-table="competencies"><summary data-i18n="ui.viewTable">View data table</summary></details>
+    </figure>
+    <figure class="card chart-card">
+      <h3 class="chart-title" data-i18n="home.histTitle">Growth by competency</h3>
+      <div class="chart-box"><canvas id="chart-growth" role="img" data-i18n-aria="home.histTitle" aria-label="Growth by competency"></canvas></div>
+      <figcaption class="muted small" data-i18n="home.histCaption">Start vs today, points out of 100.</figcaption>
+    </figure>
+  </div>
+  <div class="evidence-grid" id="competency-evidence"></div>
+</section>
+
+<section class="wrap section" aria-labelledby="core-title">
+  <div class="section-head">
+    <p class="section-num">03</p>
+    <h2 id="core-title" data-i18n="home.coreTitle">Core competencies</h2>
+  </div>
+  <ul class="chips chips-lg" data-list="core"></ul>
+</section>
+
+<section class="wrap section" aria-labelledby="explore-title">
+  <div class="section-head">
+    <p class="section-num">04</p>
+    <h2 id="explore-title" data-i18n="home.exploreTitle">Explore</h2>
+  </div>
+  <div class="explore-grid">
+    <a class="card explore-card" href="{{ '/experience/' | relative_url }}">
+      <span class="explore-kicker" data-i18n="nav.experience">Experience</span>
+      <span class="explore-text" data-i18n="home.exploreExperience">Career timeline, skills, certifications and education.</span>
+      <span class="arrow" aria-hidden="true">→</span>
+    </a>
+    <a class="card explore-card" href="{{ '/projects/' | relative_url }}">
+      <span class="explore-kicker" data-i18n="nav.projects">Projects</span>
+      <span class="explore-text" data-i18n="home.exploreProjects">Case studies with context, action and measured results.</span>
+      <span class="arrow" aria-hidden="true">→</span>
+    </a>
+    <a class="card explore-card" href="{{ '/blog/' | relative_url }}">
+      <span class="explore-kicker" data-i18n="nav.blog">Insights</span>
+      <span class="explore-text" data-i18n="home.exploreBlog">Articles on IT strategy, sourcing, DORA and GenAI in banking.</span>
+      <span class="arrow" aria-hidden="true">→</span>
+    </a>
+  </div>
+</section>

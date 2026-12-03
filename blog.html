@@ -1,0 +1,54 @@
+---
+layout: default
+page_id: blog
+title: "Insights"
+permalink: /blog/
+---
+<section class="wrap page-hero reveal">
+  <p class="eyebrow" data-i18n="blog.eyebrow">Insights &amp; contacts</p>
+  <h1 data-i18n="blog.title">Insights</h1>
+  <p class="lead" data-i18n="blog.lead">Notes on IT strategy, sourcing, regulation and automation in Financial Services.</p>
+</section>
+
+<section class="wrap section" aria-labelledby="posts-title">
+  <div class="section-head">
+    <p class="section-num">01</p>
+    <h2 id="posts-title" data-i18n="blog.postsTitle">Articles</h2>
+    <label class="toggle small"><input type="checkbox" id="show-all-langs"> <span data-i18n="blog.allLangs">Show articles in all languages</span></label>
+  </div>
+  <ul class="post-list" id="post-list">
+    {% for post in site.posts %}
+    <li class="card post-item" data-lang="{{ post.lang }}">
+      <a href="{{ post.url | relative_url }}">
+        <p class="eyebrow"><time datetime="{{ post.date | date_to_xmlschema }}" data-date="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%d/%m/%Y' }}</time> · <span class="lang-badge">{{ post.lang | upcase }}</span></p>
+        <h3>{{ post.title }}</h3>
+        <p class="muted">{{ post.description | default: post.excerpt | strip_html | truncate: 180 }}</p>
+        <span class="read-more"><span data-i18n="blog.read">Read</span> →</span>
+      </a>
+    </li>
+    {% endfor %}
+  </ul>
+  <p class="muted" id="no-posts" hidden data-i18n="blog.none">No articles in this language yet — showing all languages.</p>
+</section>
+
+<section class="wrap section" aria-labelledby="contact-title">
+  <div class="section-head">
+    <p class="section-num">02</p>
+    <h2 id="contact-title" data-i18n="blog.contactTitle">Contacts</h2>
+    <p class="section-sub muted" data-i18n="blog.contactSub">Open to CIO advisory, IT strategy and digital transformation roles. Available for relocation.</p>
+  </div>
+  <div class="contact-grid">
+    <a class="card contact-card" href="mailto:{{ site.contacts.email }}">
+      <span class="contact-kicker">Email</span><span class="contact-value">{{ site.contacts.email }}</span>
+    </a>
+    <a class="card contact-card" href="tel:{{ site.contacts.phone_href }}">
+      <span class="contact-kicker" data-i18n="blog.phone">Phone</span><span class="contact-value">{{ site.contacts.phone }}</span>
+    </a>
+    <a class="card contact-card" href="{{ site.contacts.linkedin }}" target="_blank" rel="noopener">
+      <span class="contact-kicker">LinkedIn</span><span class="contact-value">linkedin.com/in/mattiapiraccini</span>
+    </a>
+    <button type="button" class="card contact-card js-download-cv">
+      <span class="contact-kicker">CV</span><span class="contact-value" data-i18n="ui.downloadCv">Download CV</span>
+    </button>
+  </div>
+</section>
