@@ -19,6 +19,7 @@ import json
 import os
 import sys
 import urllib.parse
+import urllib.error
 import urllib.request
 
 OUT = os.path.join(os.path.dirname(__file__), '..', 'assets', 'data', 'strava.json')
@@ -34,16 +35,21 @@ def http_json(url, data=None, token=None):
     req = urllib.request.Request(url, data=urllib.parse.urlencode(data).encode() if data else None)
     if token:
         req.add_header('Authorization', 'Bearer ' + token)
-    with urllib.request.urlopen(req, timeout=30) as r:
-        return json.load(r)
+    try:
+        with urllib.request.urlopen(req, timeout=30) as r:
+            return json.load(r)
+    except urllib.error.HTTPError as e:
+        # Show Strava's reason (never the secrets) to make failures easy to diagnose.
+        body = e.read().decode('utf-8', 'replace')[:500]
+        sys.exit(f'Strava API error {e.code} on {url.split("?")[0]}: {body}')
 
 
 def access_token():
     res = http_json('https://www.strava.com/oauth/token', {
-        'client_id': os.environ['STRAVA_CLIENT_ID'],
-        'client_secret': os.environ['STRAVA_CLIENT_SECRET'],
+        'client_id': os.environ['STRAVA_CLIENT_ID'].strip(),
+        'client_secret': os.environ['STRAVA_CLIENT_SECRET'].strip(),
         'grant_type': 'refresh_token',
-        'refresh_token': os.environ['STRAVA_REFRESH_TOKEN'],
+        'refresh_token': os.environ['STRAVA_REFRESH_TOKEN'].strip(),
     })
     return res['access_token']
 

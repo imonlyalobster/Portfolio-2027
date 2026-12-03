@@ -7,7 +7,7 @@ const path = require('path');
 const BASE = process.argv[2] || 'http://127.0.0.1:4000';
 const OUT = process.argv[3] || 'screenshots';
 const WIDTHS = [390, 768, 1440];
-const PAGES = ['/', '/experience/', '/projects/', '/blog/', '/blog/2026/12/benvenuti/'];
+const PAGES = ['/', '/experience/', '/projects/', '/blog/', '/blog/2026/12/benvenuti/', '/blog/2026/12/hackathon-buildathon/'];
 
 (async () => {
   fs.mkdirSync(OUT, { recursive: true });
