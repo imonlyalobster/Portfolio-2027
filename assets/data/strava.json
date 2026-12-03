@@ -1,0 +1,9 @@
+{
+  "profile": "https://www.strava.com/athletes/84878597",
+  "prs": { "5k": 1006, "10k": 2035, "half": 4447, "marathon": 9985 },
+  "year": 2026,
+  "ytd": { "km": 2008.4, "runs": 203, "hours": 180.1, "elev": 25458 },
+  "monthly_km": [214, 177, 157, 117, 179, 169, 147, 119, 270, 191, 250, 19],
+  "hours_by_sport": { "run": 124.8, "trail": 35.6, "swim": 9.4, "bike": 6.5, "other": 3.8 },
+  "updated": "2026-12-03"
+}
