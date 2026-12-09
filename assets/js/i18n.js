@@ -51,7 +51,7 @@
       { id: 'polimi', school: 'Politecnico di Milano', years: '2016 – 2018' },
       { id: 'urbino', school: 'Università Carlo Bo, Urbino', years: '2018 – 2022' },
       { id: 'sole24', school: '24ORE Business School, Milan', years: '2022 – 2023' },
-      { id: 'tag', school: 'Talent Garden x OGR, Turin', years: '2023 – 2024' }
+      { id: 'tag', school: 'Talent Garden x OGR, Turin', years: '2023' }
     ],
     languages: [
       { id: 'it', level: 'Native', score: 6 },
@@ -164,7 +164,7 @@
     stack: { cloud: 'Cloud & Infrastructure', security: 'Security & Compliance', data: 'Data & Analytics', pm: 'Project Management', automation: 'Automation & AI' },
     education: {
       polimi: 'BSc Management Engineering', urbino: 'BA Business Track, Modern Cultures',
-      sole24: 'MSc Innovation Management', tag: 'MSc Business Data Analysis'
+      sole24: 'Master in Innovation Management', tag: 'Data Analytics & Green Economy Program'
     },
     languages: { it: 'Italian', en: 'English', es: 'Spanish', de: 'German', native: 'Native' },
     clients: {
@@ -332,7 +332,7 @@
     stack: { cloud: 'Cloud & Infrastruttura', security: 'Sicurezza & Compliance', data: 'Data & Analytics', pm: 'Project Management', automation: 'Automazione & AI' },
     education: {
       polimi: 'BSc Ingegneria Gestionale', urbino: 'BA Business Track, Culture Moderne',
-      sole24: 'MSc Innovation Management', tag: 'MSc Business Data Analysis'
+      sole24: 'Master in Innovation Management', tag: 'Data Analytics & Green Economy Program'
     },
     languages: { it: 'Italiano', en: 'Inglese', es: 'Spagnolo', de: 'Tedesco', native: 'Madrelingua' },
     clients: {
@@ -500,7 +500,7 @@
     stack: { cloud: 'Cloud e Infraestructura', security: 'Seguridad y Cumplimiento', data: 'Data & Analytics', pm: 'Gestión de proyectos', automation: 'Automatización e IA' },
     education: {
       polimi: 'BSc Ingeniería de Organización', urbino: 'BA Business Track, Culturas Modernas',
-      sole24: 'MSc Innovation Management', tag: 'MSc Business Data Analysis'
+      sole24: 'Máster en Innovation Management', tag: 'Data Analytics & Green Economy Program'
     },
     languages: { it: 'Italiano', en: 'Inglés', es: 'Español', de: 'Alemán', native: 'Nativo' },
     clients: {
