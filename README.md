@@ -52,7 +52,7 @@ Lo script (Playwright) fa screenshot a 390 / 768 / 1440 px in tutte le lingue, v
 ## Sezione sport: dati Strava aggiornati ogni giorno
 
 I numeri della sezione "Oltre il lavoro" (pagina Progetti) vengono da `assets/data/strava.json`.
-Il workflow `.github/workflows/strava-sync.yml` gira ogni giorno alle 04:17 UTC. Legge da Strava le attività dell'anno in corso, ricalcola i totali e, se sono cambiati, fa un commit del file: il sito si aggiorna da solo.
+Il workflow `.github/workflows/strava-sync.yml` gira due volte al giorno, alle 04:17 e alle 20:47 UTC (la sera alle 21:47 in Italia; GitHub può avviarlo con un po' di ritardo). Legge da Strava le attività dell'anno in corso, ricalcola i totali e, se sono cambiati, fa un commit del file: il sito si aggiorna da solo.
 I **record personali** (`prs`, in secondi) non arrivano dall'API: si modificano a mano nello stesso file.
 
 ### Attivazione (una volta sola)

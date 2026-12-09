@@ -2,7 +2,8 @@ name: Strava daily sync
 
 on:
   schedule:
-    - cron: '17 4 * * *'   # every day, 04:17 UTC
+    - cron: '17 4 * * *'    # every day, 04:17 UTC (GitHub may start it hours later)
+    - cron: '47 20 * * *'   # every evening, 20:47 UTC (21:47 in Italy, 22:47 in summer)
   workflow_dispatch: {}
 
 permissions:
