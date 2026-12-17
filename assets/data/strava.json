@@ -10,7 +10,7 @@
   "ytd": {
     "km": 2062.9,
     "runs": 210,
-    "hours": 184.4,
+    "hours": 184.7,
     "elev": 25810
   },
   "monthly_km": [
@@ -31,7 +31,7 @@
     "run": 128.7,
     "trail": 35.6,
     "swim": 9.4,
-    "bike": 6.9,
+    "bike": 7.2,
     "other": 3.8
   },
   "updated": "2026-12-17"
