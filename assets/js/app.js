@@ -404,6 +404,7 @@
     b.setAttribute('aria-pressed', String(forced || !!$('.view-preview')));
     var label = mode === 'back' ? ui.viewBack : mode === 'desktop' ? ui.viewDesktop : ui.viewApp;
     b.setAttribute('aria-label', label); b.setAttribute('title', label);
+    var sl = $('.view-label', b); if (sl) sl.textContent = mode === 'desktop' ? ui.viewShortDesktop : ui.viewShortApp;
   }
   function closePreview() {
     var o = $('.view-preview'); if (!o) return;

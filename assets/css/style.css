@@ -59,8 +59,7 @@ h2 { font-size: clamp(1.4rem, 3vw, 2rem); font-weight: 750; }
 h3 { font-size: 1.1rem; font-weight: 700; }
 p { margin: 0 0 1em; }
 
-.wrap { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 20px; }
-@media (min-width: 900px) { .wrap { padding: 0 32px; } }
+.wrap { width: 100%; margin: 0 auto; padding: 0 max(20px, 5vw); }
 .muted { color: var(--muted); }
 .small { font-size: .85rem; }
 .accent, .accent-text { color: var(--accent); }
@@ -141,7 +140,7 @@ p { margin: 0 0 1em; }
 .section-num { margin: 0; color: var(--accent); font-weight: 800; font-size: .9rem; letter-spacing: .1em; font-variant-numeric: tabular-nums; }
 .section-sub { flex-basis: 100%; margin: 0; }
 .eyebrow { text-transform: uppercase; letter-spacing: .12em; font-size: .74rem; font-weight: 700; color: var(--accent); margin-bottom: .8em; }
-.lead { font-size: clamp(1.02rem, 1.6vw, 1.2rem); color: var(--muted); max-width: 70ch; }
+.lead { font-size: clamp(1.02rem, 1.6vw, 1.2rem); color: var(--muted); }
 .card {
   background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 22px;
   box-shadow: var(--shadow); transition: border-color .2s, transform .2s, background-color .3s;
@@ -313,7 +312,8 @@ td { font-variant-numeric: tabular-nums; }
 .contact-kicker { font-size: .72rem; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); font-weight: 700; }
 .contact-value { font-weight: 700; overflow-wrap: anywhere; color: var(--accent); }
 
-.post { max-width: 760px; padding-top: 40px; padding-bottom: 72px; }
+.post { padding-top: 40px; padding-bottom: 72px; }
+@media (min-width: 900px) { .wrap.post { padding-left: max(32px, 12vw); padding-right: max(32px, 12vw); } }
 .back-link { display: inline-block; margin-bottom: 24px; font-weight: 600; }
 .post-header h1 { font-size: clamp(1.8rem, 4.5vw, 2.6rem); }
 .prose { font-size: 1.06rem; }
@@ -422,3 +422,21 @@ td { font-variant-numeric: tabular-nums; }
 .view-device iframe { flex: 1; width: 390px; max-width: 100%; border: 0; border-radius: 22px; background: var(--bg); }
 body.preview-open { overflow: hidden; }
 @media print { .view-preview, .view-toggle { display: none !important; } }
+
+/* Justified running text: fills the space between the margins and reflows
+   with the window width and zoom. Hyphenation follows the page language. */
+main p, main li, main dd, figcaption {
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+  overflow-wrap: break-word;
+}
+.eyebrow, .kpi-label, .kpi-value, .section-num, .chips li, .job-tags li, th, td { text-align: left; hyphens: manual; -webkit-hyphens: manual; }
+
+/* View toggle: text label on wide screens so it is easy to find */
+.view-toggle .view-label { display: none; }
+@media (min-width: 1100px) {
+  .view-toggle { width: auto; padding: 0 12px; grid-auto-flow: column; gap: 6px; font-size: .82rem; font-weight: 600; }
+  .view-toggle .view-label { display: inline; }
+}
